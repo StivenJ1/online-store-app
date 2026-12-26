@@ -5,6 +5,10 @@ describe('validateEnv', () => {
     PORT: '3000',
     DATABASE_URL: 'postgres://user:pass@localhost:5432/db',
     FRONTEND_URL: 'http://localhost:5173',
+    PAYMENT_API_URL: 'http://gateway.test',
+    PAYMENT_PUBLIC_KEY: 'pub',
+    PAYMENT_PRIVATE_KEY: 'prv',
+    PAYMENT_INTEGRITY_SECRET: 'secret',
   };
 
   it('converts PORT to a number', () => {

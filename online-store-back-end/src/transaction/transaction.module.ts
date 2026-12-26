@@ -13,6 +13,9 @@ import { TransactionOrmEntity } from './infrastructure/transaction.orm-entity';
 import { TransactionsController } from './infrastructure/transactions.controller';
 import { TypeOrmTransactionRepository } from './infrastructure/typeorm-transaction.repository';
 import { FeesController } from './infrastructure/fees.controller';
+import { PaymentsController } from './infrastructure/payments.controller';
+import { PAYMENT_GATEWAY } from './application/payment-gateway';
+import { HttpPaymentGateway } from './infrastructure/http-payment-gateway';
 
 @Module({
     imports: [
@@ -20,8 +23,9 @@ import { FeesController } from './infrastructure/fees.controller';
         ProductsModule,
         CustomersModule,
     ],
-    controllers: [TransactionsController, FeesController],
+    controllers: [TransactionsController, FeesController, PaymentsController],
     providers: [
+        { provide: PAYMENT_GATEWAY, useClass: HttpPaymentGateway },
         { provide: TRANSACTION_REPOSITORY, useClass: TypeOrmTransactionRepository },
         {
             provide: CreateTransaction,

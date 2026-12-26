@@ -17,6 +17,18 @@ export class EnvironmentVariables {
 
   @IsInt() @Min(0)
   DELIVERY_FEE_IN_CENTS: number = 1000000;
+
+  @IsString() @IsNotEmpty()
+  PAYMENT_API_URL: string;
+
+  @IsString() @IsNotEmpty()
+  PAYMENT_PUBLIC_KEY: string;
+
+  @IsString() @IsNotEmpty()
+  PAYMENT_PRIVATE_KEY: string;
+
+  @IsString() @IsNotEmpty()
+  PAYMENT_INTEGRITY_SECRET: string;
 }
 
 export function validateEnv(config: Record<string, unknown>) {
