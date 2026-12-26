@@ -23,5 +23,6 @@ import { TypeOrmCustomerRepository } from './infrastructure/typeorm-customer.rep
             useFactory: (repo: CustomerRepository) => new GetCustomer(repo),
         },
     ],
+    exports: [CUSTOMER_REPOSITORY],
 })
 export class CustomersModule { }

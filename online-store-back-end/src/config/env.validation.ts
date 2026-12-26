@@ -11,6 +11,12 @@ export class EnvironmentVariables {
 
   @IsString() @IsNotEmpty()
   FRONTEND_URL: string;
+
+  @IsInt() @Min(0)
+  BASE_FEE_IN_CENTS: number = 300000;
+
+  @IsInt() @Min(0)
+  DELIVERY_FEE_IN_CENTS: number = 1000000;
 }
 
 export function validateEnv(config: Record<string, unknown>) {
