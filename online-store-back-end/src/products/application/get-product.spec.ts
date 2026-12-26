@@ -1,4 +1,4 @@
-import { Product } from '../domain/products';
+import { Product } from '../domain/product';
 import { GetProduct } from './get-product';
 
 const product: Product = {

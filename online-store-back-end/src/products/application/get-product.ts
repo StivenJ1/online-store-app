@@ -1,5 +1,5 @@
-import { andThen, failValue, okValue, Result } from '../../share/result';
-import { Product, ProductError } from '../domain/products';
+import { andThen, failValue, okValue, Result } from '../../shared/result';
+import { Product, ProductError } from '../domain/product';
 import type { ProductRepository } from './product.repository';
 
 export class GetProduct {

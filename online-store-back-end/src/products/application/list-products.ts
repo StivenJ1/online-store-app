@@ -1,5 +1,5 @@
-import { failValue, okValue, Result } from "../../share/result";
-import { Product, ProductError } from "../domain/products";
+import { failValue, okValue, Result } from "../../shared/result";
+import { Product, ProductError } from "../domain/product";
 import { ProductRepository } from "./product.repository";
 
 export class ListProducts {

@@ -1,4 +1,4 @@
-import { Product } from "../domain/products";
+import { Product } from "../domain/product";
 
 export const PRODUCT_REPOSITORY = Symbol('PRODUCT_REPOSITORY');
 

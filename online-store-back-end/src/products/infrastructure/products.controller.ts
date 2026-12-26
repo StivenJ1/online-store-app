@@ -1,8 +1,8 @@
 import { Controller, Get, NotFoundException, Param, ParseUUIDPipe, ServiceUnavailableException, } from '@nestjs/common';
 import { GetProduct } from '../application/get-product';
 import { ListProducts } from '../application/list-products';
-import { Result } from '../../share/result';
-import { ProductError } from '../domain/products';
+import { Result } from '../../shared/result';
+import { ProductError } from '../domain/product';
 
 @Controller('v1/products')
 export class ProductsController {
