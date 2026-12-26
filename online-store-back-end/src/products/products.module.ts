@@ -23,5 +23,6 @@ import { TypeOrmProductRepository } from './infrastructure/typeorm-product.repos
             useFactory: (repo: ProductRepository) => new GetProduct(repo),
         },
     ],
+    exports: [PRODUCT_REPOSITORY],
 })
 export class ProductsModule { }
