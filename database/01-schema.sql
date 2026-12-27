@@ -44,7 +44,6 @@ CREATE TABLE deliveries (
   address         VARCHAR(200) NOT NULL,
   city            VARCHAR(80) NOT NULL,
   region          VARCHAR(80) NOT NULL,
-  notes           VARCHAR(200),
   status          delivery_status NOT NULL DEFAULT 'PENDING',
   created_at      TIMESTAMPTZ NOT NULL DEFAULT now()
 );
