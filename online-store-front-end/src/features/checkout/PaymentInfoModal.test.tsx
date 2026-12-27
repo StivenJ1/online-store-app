@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { createStore } from '../../app/store';
 import { startCheckout } from './checkoutSlice';
-import PaymentInfoModal from './PaymentInfoModal';
+import PaymentInfoModal from './paymentInfoModal';
 
 const acceptance = {
   terms: { token: 'a', permalink: 'http://t' },

@@ -29,7 +29,7 @@ describe('App', () => {
     renderApp(store);
     expect(await screen.findByText('Mouse')).toBeInTheDocument();
     expect(screen.getByText('Disponibles: 5')).toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledWith('http://api.test/products');
+    expect(fetchMock).toHaveBeenCalledWith('http://api.test/v1/products', undefined);
 
     fireEvent.click(screen.getByRole('button', { name: 'Pay with credit card' }));
     expect(store.getState().checkout.productId).toBe('1');
