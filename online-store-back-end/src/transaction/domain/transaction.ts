@@ -23,6 +23,7 @@ export interface Transaction extends Amounts {
     productId: string;
     customerId: string;
     quantity: number;
+    gatewayTransactionId?: string | null;
     status: 'PENDING' | 'APPROVED' | 'DECLINED' | 'VOIDED' | 'ERROR';
 }
 

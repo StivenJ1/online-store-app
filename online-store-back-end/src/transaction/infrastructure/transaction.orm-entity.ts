@@ -14,4 +14,6 @@ export class TransactionOrmEntity {
     @Column({ name: 'delivery_fee_in_cents', type: 'int' }) deliveryFeeInCents: number;
     @Column({ name: 'total_in_cents', type: 'int' }) totalInCents: number;
     @Column({ type: 'varchar', default: 'PENDING' }) status: Transaction['status'];
+    @Column({ name: 'gateway_transaction_id', type: 'varchar', nullable: true }) gatewayTransactionId?: string | null;
+    @Column({ name: 'payment_started_at', type: 'timestamptz', nullable: true, select: false }) paymentStartedAt?: Date | null;
 }

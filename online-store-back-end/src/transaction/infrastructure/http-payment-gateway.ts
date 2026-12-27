@@ -1,9 +1,7 @@
 import { createHash } from 'node:crypto';
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import type {
-    CardPayment, GatewayPayment, PaymentGateway,
-} from '../application/payment-gateway';
+import { CardPayment, GatewayPayment, PaymentGateway, PaymentRejectedError } from '../application/payment-gateway';
 
 interface Presigned {
     acceptance_token: string;
@@ -86,7 +84,11 @@ export class HttpPaymentGateway implements PaymentGateway {
             signal: AbortSignal.timeout(TIMEOUT_IN_MS),
         });
         if (!response.ok) {
-            throw new Error(`Payment gateway responded ${response.status}`);
+            const message = `Payment gateway responded ${response.status}`;
+            new Logger('PaymentGateway').warn(`${message}: ${await response.text()}`);
+            const rejected =
+                response.status >= 400 && response.status < 500 && response.status !== 408;
+            throw rejected ? new PaymentRejectedError(message) : new Error(message);
         }
         const body = (await response.json()) as { data: T };
         return body.data;

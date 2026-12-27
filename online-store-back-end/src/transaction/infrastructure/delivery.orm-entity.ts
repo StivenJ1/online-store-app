@@ -8,4 +8,5 @@ export class DeliveryOrmEntity {
     @Column() city: string;
     @Column() region: string;
     @Column({ type: 'varchar', nullable: true }) notes?: string;
+    @Column({ type: 'varchar', default: 'PENDING' }) status?: string;
 }
