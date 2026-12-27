@@ -6,6 +6,7 @@ import { HealthController } from './health/health.controller';
 import { ProductsModule } from './products/products.module';
 import { CustomersModule } from './customers/customers.module';
 import { TransactionsModule } from './transaction/transaction.module';
+import { DeliveriesModule } from './delivery/deliveries.module';
 
 @Module({
   imports: [
@@ -13,7 +14,8 @@ import { TransactionsModule } from './transaction/transaction.module';
     DatabaseModule,
     ProductsModule,
     CustomersModule,
-    TransactionsModule
+    TransactionsModule,
+    DeliveriesModule
   ],
   controllers: [HealthController],
 })
