@@ -7,29 +7,69 @@ export interface CheckoutDetails {
     acceptance: { acceptanceToken: string; personalDataToken: string };
 }
 
-interface CheckoutState {
-    step: 'product' | 'payment-info' | 'summary';
+export type PaymentStatus = 'PENDING' | 'APPROVED' | 'DECLINED' | 'VOIDED' | 'ERROR';
+
+export interface CheckoutState {
+    step: 'product' | 'payment-info' | 'summary' | 'result';
     productId: string | null;
     details: CheckoutDetails | null;
+    idempotencyKey: string | null;
+    transactionId: string | null;
+    result: PaymentStatus | null;
+    processing: boolean;
+    error: string | null;
 }
 
-const initialState: CheckoutState = { step: 'product', productId: null, details: null };
+const initialState: CheckoutState = {
+    step: 'product',
+    productId: null,
+    details: null,
+    idempotencyKey: null,
+    transactionId: null,
+    result: null,
+    processing: false,
+    error: null,
+};
 
 const checkoutSlice = createSlice({
     name: 'checkout',
     initialState,
     reducers: {
-        startCheckout(state, action: PayloadAction<string>) {
-            state.step = 'payment-info';
-            state.productId = action.payload;
+        startCheckout: (_state, action: PayloadAction<string>) => ({
+            ...initialState,
+            step: 'payment-info' as const,
+            productId: action.payload,
+        }),
+        saveDetails: {
+            reducer(state, action: PayloadAction<CheckoutDetails, string, string>) {
+                state.step = 'summary';
+                state.details = action.payload;
+                state.idempotencyKey = action.meta;
+            },
+            prepare: (details: CheckoutDetails) => ({ payload: details, meta: crypto.randomUUID() }),
         },
-        saveDetails(state, action: PayloadAction<CheckoutDetails>) {
-            state.step = 'summary';
-            state.details = action.payload;
+        paymentStarted(state) {
+            state.processing = true;
+            state.error = null;
+        },
+        transactionCreated(state, action: PayloadAction<string>) {
+            state.transactionId = action.payload;
+        },
+        paymentFinished(state, action: PayloadAction<PaymentStatus>) {
+            state.step = 'result';
+            state.result = action.payload;
+            state.processing = false;
+        },
+        paymentFailed(state, action: PayloadAction<string>) {
+            state.processing = false;
+            state.error = action.payload;
         },
         cancelCheckout: () => initialState,
     },
 });
 
-export const { startCheckout, saveDetails, cancelCheckout } = checkoutSlice.actions;
+export const {
+    startCheckout, saveDetails, cancelCheckout,
+    paymentStarted, transactionCreated, paymentFinished, paymentFailed,
+} = checkoutSlice.actions;
 export const checkoutReducer = checkoutSlice.reducer;

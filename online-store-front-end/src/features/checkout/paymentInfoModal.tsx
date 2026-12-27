@@ -6,6 +6,7 @@ import { cancelCheckout, saveDetails } from './checkoutSlice';
 import { emptyForm, validateForm, type FormErrors, type FormValues } from './form';
 import { getAcceptance, tokenizeCard, type AcceptanceTokens } from './payment';
 import Modal from '../../shared/modal';
+import BrandIcon from './IconCard';
 
 const formatExpiry = (value: string) =>
   onlyDigits(value).slice(0, 4).replace(/^(\d{2})(\d)/, '$1/$2');
@@ -100,15 +101,16 @@ export default function PaymentInfoModal() {
     </label>
   );
 
-  const brand = detectBrand(values.number);
 
   return (
     <Modal title="Pago y entrega" onClose={close}>
       <form onSubmit={submit} noValidate className="flex flex-col gap-3">
-        <TextField {...field('number', 'Número de tarjeta')} inputMode="numeric" autoComplete="cc-number" />
-        {brand && (
-          <span className="w-fit rounded border border-gray-300 px-2 py-1 text-xs font-bold">{brand}</span>
-        )}
+        <TextField
+          {...field('number', 'Número de tarjeta')}
+          inputMode="numeric"
+          autoComplete="cc-number"
+          suffix={<BrandIcon brand={detectBrand(values.number)} />}
+        />
         <TextField {...field('holder', 'Nombre en la tarjeta')} autoComplete="cc-name" />
         <div className="grid grid-cols-2 gap-3">
           <TextField {...field('expiry', 'Vence (MM/AA)')} inputMode="numeric" autoComplete="cc-exp" />
