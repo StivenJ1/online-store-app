@@ -33,6 +33,7 @@ CREATE TABLE transactions (
   total_in_cents          INTEGER NOT NULL,
   status                  transaction_status NOT NULL DEFAULT 'PENDING',
   gateway_transaction_id  VARCHAR(80) UNIQUE,
+  payment_started_at      TIMESTAMPTZ,
   created_at              TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at              TIMESTAMPTZ NOT NULL DEFAULT now(),
   CHECK (total_in_cents = product_amount_in_cents + base_fee_in_cents + delivery_fee_in_cents)
@@ -44,6 +45,7 @@ CREATE TABLE deliveries (
   address         VARCHAR(200) NOT NULL,
   city            VARCHAR(80) NOT NULL,
   region          VARCHAR(80) NOT NULL,
+  notes           VARCHAR(200),
   status          delivery_status NOT NULL DEFAULT 'PENDING',
   created_at      TIMESTAMPTZ NOT NULL DEFAULT now()
 );
