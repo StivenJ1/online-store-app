@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
-import { useAppDispatch } from '../../app/store';
+import { useAppDispatch, useAppSelector } from '../../app/store';
 import TextField from '../../shared/TextField';
 import { detectBrand, formatCardNumber, onlyDigits } from './card';
-import { cancelCheckout, saveDetails } from './checkoutSlice';
+import { cancelCheckout, saveDetails, saveDraft } from './checkoutSlice';
 import { emptyForm, validateForm, type FormErrors, type FormValues } from './form';
 import { getAcceptance, tokenizeCard, type AcceptanceTokens } from './payment';
 import Modal from '../../shared/modal';
@@ -19,7 +19,8 @@ const formatters: Partial<Record<keyof FormValues, (value: string) => string>> =
 
 export default function PaymentInfoModal() {
   const dispatch = useAppDispatch();
-  const [values, setValues] = useState(emptyForm);
+  const draft = useAppSelector((state) => state.checkout.draft);
+  const [values, setValues] = useState(() => ({ ...emptyForm, ...draft }));
   const [errors, setErrors] = useState<FormErrors>({});
   const [acceptance, setAcceptance] = useState<AcceptanceTokens | null>(null);
   const [accepted, setAccepted] = useState({ terms: false, personalData: false });
@@ -32,6 +33,11 @@ export default function PaymentInfoModal() {
       .then(setAcceptance)
       .catch(() => setMessage('No pudimos conectar con la pasarela. Intenta más tarde.'));
   }, []);
+
+  const { fullName, email, phone, address, city, region } = values;
+  useEffect(() => {
+    dispatch(saveDraft({ fullName, email, phone, address, city, region }));
+  }, [dispatch, fullName, email, phone, address, city, region]);
 
   const field = (name: keyof FormValues, label: string) => ({
     name,

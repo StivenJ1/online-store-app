@@ -9,10 +9,13 @@ export interface CheckoutDetails {
 
 export type PaymentStatus = 'PENDING' | 'APPROVED' | 'DECLINED' | 'VOIDED' | 'ERROR';
 
+export type Draft = Partial<CheckoutDetails['customer'] & CheckoutDetails['delivery']>;
+
 export interface CheckoutState {
     step: 'product' | 'payment-info' | 'summary' | 'result';
     productId: string | null;
     details: CheckoutDetails | null;
+    draft: Draft;
     idempotencyKey: string | null;
     transactionId: string | null;
     result: PaymentStatus | null;
@@ -20,10 +23,11 @@ export interface CheckoutState {
     error: string | null;
 }
 
-const initialState: CheckoutState = {
+export const initialState: CheckoutState = {
     step: 'product',
     productId: null,
     details: null,
+    draft: {},
     idempotencyKey: null,
     transactionId: null,
     result: null,
@@ -40,6 +44,9 @@ const checkoutSlice = createSlice({
             step: 'payment-info' as const,
             productId: action.payload,
         }),
+        saveDraft(state, action: PayloadAction<Draft>) {
+            state.draft = action.payload;
+        },
         saveDetails: {
             reducer(state, action: PayloadAction<CheckoutDetails, string, string>) {
                 state.step = 'summary';
@@ -58,6 +65,7 @@ const checkoutSlice = createSlice({
         paymentFinished(state, action: PayloadAction<PaymentStatus>) {
             state.step = 'result';
             state.result = action.payload;
+            state.details = null; // el token de la tarjeta ya no se necesita
             state.processing = false;
         },
         paymentFailed(state, action: PayloadAction<string>) {
@@ -69,7 +77,7 @@ const checkoutSlice = createSlice({
 });
 
 export const {
-    startCheckout, saveDetails, cancelCheckout,
+    startCheckout, saveDraft, saveDetails, cancelCheckout,
     paymentStarted, transactionCreated, paymentFinished, paymentFailed,
 } = checkoutSlice.actions;
 export const checkoutReducer = checkoutSlice.reducer;
