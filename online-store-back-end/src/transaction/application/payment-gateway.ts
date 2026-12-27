@@ -27,6 +27,8 @@ export interface GatewayPayment {
     status: Transaction['status'];
 }
 
+export class PaymentRejectedError extends Error { }
+
 export interface PaymentGateway {
     getAcceptanceTokens(): Promise<AcceptanceTokens>;
     createCardPayment(payment: CardPayment): Promise<GatewayPayment>;
